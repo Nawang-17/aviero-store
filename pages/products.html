@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Jelajahi koleksi fashion dan essentials pilihan Aviero Store.">
+  <title>Belanja — Aviero Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/product.css"><link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-root=".." data-page="products">
+  <div id="site-header"></div>
+  <main class="wrap">
+    <section class="catalog-top"><div class="breadcrumb"><a href="../index.html">Beranda</a> / Belanja</div><div class="catalog-title"><h1>Shop the <em>good stuff.</em></h1><p>Barang pilihan yang dibuat untuk menemani keseharianmu. Temukan yang terasa paling kamu.</p></div></section>
+    <section class="catalog-toolbar" aria-label="Filter produk">
+      <div class="filter-chips"><button class="filter-chip active" type="button" data-category="All">Semua</button><button class="filter-chip" type="button" data-category="Fashion">Fashion</button><button class="filter-chip" type="button" data-category="Accessories">Aksesori</button><button class="filter-chip" type="button" data-category="Footwear">Footwear</button><button class="filter-chip" type="button" data-category="Essentials">Essentials</button></div>
+      <div class="catalog-controls"><label class="sr-only" for="catalog-search">Cari produk</label><input class="catalog-search" id="catalog-search" type="search" placeholder="Cari produk…"><label class="sr-only" for="catalog-sort">Urutkan produk</label><select class="catalog-sort" id="catalog-sort"><option value="featured">Pilihan kami</option><option value="price-low">Harga terendah</option><option value="price-high">Harga tertinggi</option><option value="name">Nama A–Z</option></select><span class="catalog-count" id="catalog-count"></span></div>
+    </section>
+    <section class="product-grid catalog-grid" id="catalog-grid" data-product-grid></section>
+  </main>
+  <div id="site-footer"></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/main.js"></script><script src="../assets/js/cart.js"></script>
+  <script>
+    (() => {
+      const grid = document.querySelector("#catalog-grid");
+      const search = document.querySelector("#catalog-search");
+      const sort = document.querySelector("#catalog-sort");
+      const count = document.querySelector("#catalog-count");
+      let category = new URLSearchParams(location.search).get("category") || "All";
+      const render = () => {
+        let list = window.AVIERO_PRODUCTS.filter((item) => (category === "All" || item.category === category) && item.name.toLowerCase().includes(search.value.trim().toLowerCase()));
+        if (sort.value === "price-low") list.sort((a, b) => a.price - b.price);
+        if (sort.value === "price-high") list.sort((a, b) => b.price - a.price);
+        if (sort.value === "name") list.sort((a, b) => a.name.localeCompare(b.name, "id"));
+        grid.innerHTML = list.length ? list.map((product) => {
+          const root = document.body.dataset.root;
+          return `<article class="product-card"><div class="product-media"><a class="product-image-link" href="${root}/pages/detail-product.html?id=${encodeURIComponent(product.id)}"><img src="${root}/${product.image}" alt="${product.name}" loading="lazy"><span class="product-badge">${product.badge}</span></a><button class="product-heart" type="button" aria-label="Simpan ${product.name}" data-favorite="${product.id}">♡</button></div><div class="product-info"><span class="product-category">${product.category} · ${product.color}</span><a class="product-name" href="${root}/pages/detail-product.html?id=${encodeURIComponent(product.id)}">${product.name}</a><div class="product-bottom"><span class="product-price">${window.formatRupiah(product.price)}${product.oldPrice ? `<span class="product-old-price">${window.formatRupiah(product.oldPrice)}</span>` : ""}</span><button class="add-button" type="button" aria-label="Tambah ${product.name} ke keranjang" data-add="${product.id}">+</button></div></div></article>`;
+        }).join("") : `<div class="empty-state">Belum ada produk yang cocok. Coba kata kunci lain.</div>`;
+        count.textContent = `${list.length} produk`;
+        document.querySelectorAll("[data-category]").forEach((button) => button.classList.toggle("active", button.dataset.category === category));
+      };
+      document.querySelectorAll("[data-category]").forEach((button) => button.addEventListener("click", () => { category = button.dataset.category; render(); }));
+      search.addEventListener("input", render);
+      sort.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
