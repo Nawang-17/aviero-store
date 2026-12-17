@@ -11,13 +11,14 @@
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 36px); }
+  .site-header { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .announcement { min-height: 30px; font-size: 9px; }
   .header-main { min-height: 64px; gap: 10px; }
   .brand { font-size: 19px; }
   .brand-mark { width: 25px; height: 25px; }
   .menu-toggle { display: inline-grid; place-items: center; order: -1; width: 30px; padding: 0; }
   .header-main > .brand { margin-right: auto; }
-  .main-nav { position: fixed; top: 94px; right: 0; bottom: 0; left: 0; z-index: 19; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: 16px 24px; background: var(--paper); font-family: var(--serif); font-size: 23px; }
+  .main-nav { position: fixed; top: 94px; left: 0; z-index: 19; display: none; width: max-content; max-width: 100vw; align-items: stretch; flex-direction: column; gap: 0; padding: 16px 24px; background: var(--paper); box-shadow: 0 12px 24px #23231f12; font-family: var(--serif); font-size: 23px; }
   .main-nav.open { display: flex; }
   .main-nav a { padding: 16px 4px; border-bottom: 1px solid var(--line); }
   .header-actions { gap: 11px; }.header-actions .account-link { display: none; }.icon-link { font-size: 0; }.icon-link .cart-count { font-size: 10px; }
