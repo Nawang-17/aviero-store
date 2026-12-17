@@ -19,3 +19,12 @@ npx serve .
 - Layout responsif untuk desktop dan perangkat seluler.
 
 Checkout, akun, dashboard admin, dan formulir kontak bersifat demo front-end; belum terhubung ke backend, pembayaran, atau layanan pengiriman. Foto produk dan Google Fonts dimuat dari internet, sehingga memerlukan koneksi untuk tampil.
+
+### Akun demo admin
+
+Buka `auth/login.html`, lalu masuk menggunakan:
+
+- Email: `admin@aviero.store`
+- Kata sandi: `AvieroDemo2026!`
+
+Login demo berjalan di browser dan mengarahkan ke dashboard admin. Ini bukan autentikasi produksi dan tidak melindungi data dari akses langsung.
